@@ -28,8 +28,8 @@ records, and a seasonal peak in March (likely the end of the UK tax year).
 
 https://www.kaggle.com/datasets/burhanimtengwa/uk-housing-cleaned/data?select=property_data_clean.csv
 
-![categorical_analysis](figures/categorical_analysis.png)
-![time_series_analysis](figures/time_series_analysis.png)
+<img src="figures/categorical_analysis.png" alt="categorical_analysis" width="800" />
+<img src="figures/time_series_analysis.png" alt="time_series_analysis" width="800" />
 
 --------------------------------------------------------------------------------
 ## 3. PREPROCESSING
@@ -91,7 +91,7 @@ Random Forest
     - Grid : 36 combinations x 10 folds
     - Best parameters : 200 trees, MinLeaf = 5, NumPred = p/3
 
-![ridge_lambda_tuning](figures/ridge_lambda_tuning.png)
+<img src="figures/ridge_lambda_tuning.png" alt="ridge_lambda_tuning" width="650" />
 
 --------------------------------------------------------------------------------
 ## 7. RESULTS
@@ -114,8 +114,8 @@ Random Forest
   246% over-prediction) due to insufficient training samples for low-range
   properties.
 
-![residual_analysis](figures/residual_analysis.png)
-![predicted_vs_actual](figures/predicted_vs_actual.png)
+<img src="figures/residual_analysis.png" alt="residual_analysis" width="750" />
+<img src="figures/predicted_vs_actual.png" alt="predicted_vs_actual" width="750" />
 
 --------------------------------------------------------------------------------
 ## 8. CONCLUSION
@@ -132,8 +132,8 @@ Key takeaways:
 - Balanced samples and high-quality features matter more than model complexity.
 - Strong aggregate metrics can mask completely wrong individual predictions.
 
-![Matlab_output_sample_predictions](figures/Matlab_output_sample_predictions.png)
-![model_comparison_boxplot](figures/model_comparison_boxplot.png)
+<img src="figures/Matlab_output_sample_predictions.png" alt="Matlab_output_sample_predictions" width="650" />
+<img src="figures/model_comparison_boxplot.png" alt="model_comparison_boxplot" width="750" />
 
 --------------------------------------------------------------------------------
 ## 9. FUTURE WORK
