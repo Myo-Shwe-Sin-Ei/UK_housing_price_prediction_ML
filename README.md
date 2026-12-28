@@ -1,7 +1,7 @@
 A Comparison between Ridge Regression and Random Forest applied to UK Housing Price Prediction
 ================================================================================
 
-1. OVERVIEW
+## 1. OVERVIEW
 --------------------------------------------------------------------------------
 This project builds and compares two machine learning models, Ridge Regression
 and Random Forest, to predict UK housing prices using sale transaction data from
