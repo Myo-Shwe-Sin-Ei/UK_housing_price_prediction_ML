@@ -2,7 +2,7 @@ A Comparison between Ridge Regression and Random Forest applied to UK Housing Pr
 ================================================================================
 
 ## 1. OVERVIEW
---------------------------------------------------------------------------------
+
 This project builds and compares two machine learning models, Ridge Regression
 and Random Forest, to predict UK housing prices using sale transaction data from
 2013-2023. The goal is to evaluate which model generalises better on this
@@ -13,10 +13,9 @@ Hypothesis:
     Random Forest will outperform Ridge Regression due to its ability to
     capture non-linear relationships between features.
 
-
 --------------------------------------------------------------------------------
 ## 2. DATASET
---------------------------------------------------------------------------------
+
 - Source : Enhanced version of UK housing transaction data from HM Land Registry
            on Kaggle (original coverage 1995-2023).
 - Scope  : Cleaned to 249,766 samples with 10 features, focused on 2013-2023.
@@ -29,9 +28,12 @@ records, and a seasonal peak in March (likely the end of the UK tax year).
 
 https://www.kaggle.com/datasets/burhanimtengwa/uk-housing-cleaned/data?select=property_data_clean.csv
 
+<img src="figures/categorical_analysis.png" alt="categorical_analysis" width="800" />
+<img src="figures/time_series_analysis.png" alt="time_series_analysis" width="800" />
+
 --------------------------------------------------------------------------------
 ## 3. PREPROCESSING
---------------------------------------------------------------------------------
+
 - Log transformation of the target price to normalise the skewed distribution.
 - One-hot encoding of property type (using "other" as the reference category to
   avoid the dummy variable trap).
@@ -49,7 +51,7 @@ https://www.kaggle.com/datasets/burhanimtengwa/uk-housing-cleaned/data?select=pr
 
 --------------------------------------------------------------------------------
 ## 4. MODELS
---------------------------------------------------------------------------------
+
 4.1 Ridge Regression
     - Linear model with L2 regularisation (penalty proportional to the squared
       magnitude of coefficients).
@@ -67,17 +69,16 @@ https://www.kaggle.com/datasets/burhanimtengwa/uk-housing-cleaned/data?select=pr
 
 --------------------------------------------------------------------------------
 ## 5. METHODOLOGY
---------------------------------------------------------------------------------
+
 - Train/test split : 9:1 ratio -> 224,789 training samples, 24,977 test samples.
 - Validation       : 10-fold cross-validation on the training set (9 folds train,
                      1 fold validate) for every hyperparameter combination.
 - Hyperparameter tuning : Grid Search with Cross-Validation.
 - Evaluation metrics    : RMSE, R-squared, and MAE.
 
-
 --------------------------------------------------------------------------------
 ## 6. HYPERPARAMETERS
---------------------------------------------------------------------------------
+
 Ridge Regression
     - Lambda grid : [1, 5, 10, 50, 100, 500]
     - Best lambda selected by minimum CV RMSE.
@@ -90,10 +91,11 @@ Random Forest
     - Grid : 36 combinations x 10 folds
     - Best parameters : 200 trees, MinLeaf = 5, NumPred = p/3
 
+<img src="figures/ridge_lambda_tuning.png" alt="ridge_lambda_tuning" width="650" />
 
 --------------------------------------------------------------------------------
 ## 7. RESULTS
---------------------------------------------------------------------------------
+
                          Mean CV RMSE          MAE
     Ridge Regression     0.698 +/- 0.009       GBP 182,828
     Random Forest        0.608 +/- 0.008       GBP 167,947
@@ -112,10 +114,12 @@ Random Forest
   246% over-prediction) due to insufficient training samples for low-range
   properties.
 
+<img src="figures/residual_analysis.png" alt="residual_analysis" width="750" />
+<img src="figures/predicted_vs_actual.png" alt="predicted_vs_actual" width="750" />
 
 --------------------------------------------------------------------------------
 ## 8. CONCLUSION
---------------------------------------------------------------------------------
+
 Although Random Forest scored better on the aggregate metrics, Ridge Regression
 is judged the better model for this specific dataset: its failures are more
 predictable, whereas Random Forest's mispredictions are erratic and risky for
@@ -128,10 +132,12 @@ Key takeaways:
 - Balanced samples and high-quality features matter more than model complexity.
 - Strong aggregate metrics can mask completely wrong individual predictions.
 
+<img src="figures/Matlab_output_sample_predictions.png" alt="Matlab_output_sample_predictions" width="650" />
+<img src="figures/model_comparison_boxplot.png" alt="model_comparison_boxplot" width="750" />
 
 --------------------------------------------------------------------------------
 ## 9. FUTURE WORK
---------------------------------------------------------------------------------
+
 - Split the data between standard and luxury housing to prevent skewing overall
   predictions.
 - Add higher-quality features (e.g. distance to public transport, crime rates,
@@ -142,7 +148,7 @@ Key takeaways:
 
 --------------------------------------------------------------------------------
 ## 10. REFERENCES
---------------------------------------------------------------------------------
+
 - Begum, S. (2023). House Price Prediction by Machine Learning Technique - An
   Empirical Study. doi:10.1007/978-981-99-5354-7_7.
 - Bolotov, D. (2025). Six Approaches to Time Series Smoothing. Medium.
@@ -156,4 +162,4 @@ Key takeaways:
   doi:10.1007/s43546-022-00358-4.
 
 --------------------------------------------------------------------------------
-P.S: random forest model size is too big for github, email me if you want access.
+P.S: Random forest model size is too big for github, email me if you want access.
