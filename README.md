@@ -15,7 +15,7 @@ Hypothesis:
 
 
 --------------------------------------------------------------------------------
-2. DATASET
+## 2. DATASET
 --------------------------------------------------------------------------------
 - Source : Enhanced version of UK housing transaction data from HM Land Registry
            on Kaggle (original coverage 1995-2023).
@@ -30,7 +30,7 @@ records, and a seasonal peak in March (likely the end of the UK tax year).
 https://www.kaggle.com/datasets/burhanimtengwa/uk-housing-cleaned/data?select=property_data_clean.csv
 
 --------------------------------------------------------------------------------
-3. PREPROCESSING
+## 3. PREPROCESSING
 --------------------------------------------------------------------------------
 - Log transformation of the target price to normalise the skewed distribution.
 - One-hot encoding of property type (using "other" as the reference category to
@@ -48,7 +48,7 @@ https://www.kaggle.com/datasets/burhanimtengwa/uk-housing-cleaned/data?select=pr
 
 
 --------------------------------------------------------------------------------
-4. MODELS
+## 4. MODELS
 --------------------------------------------------------------------------------
 4.1 Ridge Regression
     - Linear model with L2 regularisation (penalty proportional to the squared
@@ -66,7 +66,7 @@ https://www.kaggle.com/datasets/burhanimtengwa/uk-housing-cleaned/data?select=pr
 
 
 --------------------------------------------------------------------------------
-5. METHODOLOGY
+## 5. METHODOLOGY
 --------------------------------------------------------------------------------
 - Train/test split : 9:1 ratio -> 224,789 training samples, 24,977 test samples.
 - Validation       : 10-fold cross-validation on the training set (9 folds train,
@@ -76,7 +76,7 @@ https://www.kaggle.com/datasets/burhanimtengwa/uk-housing-cleaned/data?select=pr
 
 
 --------------------------------------------------------------------------------
-6. HYPERPARAMETERS
+## 6. HYPERPARAMETERS
 --------------------------------------------------------------------------------
 Ridge Regression
     - Lambda grid : [1, 5, 10, 50, 100, 500]
@@ -92,7 +92,7 @@ Random Forest
 
 
 --------------------------------------------------------------------------------
-7. RESULTS
+## 7. RESULTS
 --------------------------------------------------------------------------------
                          Mean CV RMSE          MAE
     Ridge Regression     0.698 +/- 0.009       GBP 182,828
@@ -114,7 +114,7 @@ Random Forest
 
 
 --------------------------------------------------------------------------------
-8. CONCLUSION
+## 8. CONCLUSION
 --------------------------------------------------------------------------------
 Although Random Forest scored better on the aggregate metrics, Ridge Regression
 is judged the better model for this specific dataset: its failures are more
@@ -130,7 +130,7 @@ Key takeaways:
 
 
 --------------------------------------------------------------------------------
-9. FUTURE WORK
+## 9. FUTURE WORK
 --------------------------------------------------------------------------------
 - Split the data between standard and luxury housing to prevent skewing overall
   predictions.
@@ -141,7 +141,7 @@ Key takeaways:
 
 
 --------------------------------------------------------------------------------
-10. REFERENCES
+## 10. REFERENCES
 --------------------------------------------------------------------------------
 - Begum, S. (2023). House Price Prediction by Machine Learning Technique - An
   Empirical Study. doi:10.1007/978-981-99-5354-7_7.
